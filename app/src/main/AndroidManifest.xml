@@ -71,6 +71,10 @@
             android:name=".model.ViewPkg.HistoryActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".model.ViewPkg.Mainactivityfalse"
+            android:exported="false"
+            android:label="@string/title_activity_mainactivityfalse" />
     </application>
 
 </manifest>

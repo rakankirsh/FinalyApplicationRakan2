@@ -40,6 +40,7 @@ dependencies {
     implementation libs.firebase.firestore
     implementation libs.firebase.storage
     implementation libs.googleid
+    implementation libs.preference
 
     //for room data base
     def room_version = "2.6.1"

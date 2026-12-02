@@ -17,12 +17,13 @@ import rakan.kersh.finalyapplicationrakan.model.MyUserTable.MyUserQuery;
 
 public class UserRepository {
     /**
-     * كائن Firebase Authentication المسؤول عن تسجيل الدخول وإنشاء الحسابات. */
+     * كائن Firebase Authentication المسؤول عن تسجيل الدخول وإنشاء الحسابات.
+     */
     private final FirebaseAuth mAuth;
     /**
-     * كائن Firebase Firestore المسؤول عن قراءة وكتابة بيانات المستخدمين في قاعدة البيانات السحابية.   */
+     * كائن Firebase Firestore المسؤول عن قراءة وكتابة بيانات المستخدمين في قاعدة البيانات السحابية.
+     */
     private final FirebaseFirestore db;
-
 
 
     /**
@@ -34,6 +35,7 @@ public class UserRepository {
         mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
     }
+
     public LiveData<MyUser> registerUser(MyUser user) {// insert(MyUser user) او
         // المرحلة 1: إنشاء كائن LiveData قابل للتعديل لإرسال النتيجة لاحقاً
         MutableLiveData<MyUser> userLiveData = new MutableLiveData<>();
@@ -57,7 +59,10 @@ public class UserRepository {
         // المرحلة 6: إرجاع LiveData فوراً - النتيجة ستصل لاحقاً عند اكتمال العمليات السحابية
         return userLiveData;
     }
-    /** * تسجيل الدخول لمستخدم موجود*/
+
+    /**
+     * تسجيل الدخول لمستخدم موجود
+     */
     public LiveData<MyUser> login(String email, String password) {
         // المرحلة 1: إنشاء كائن LiveData قابل للتعديل لإرسال النتيجة لاحقاً
         MutableLiveData<MyUser> userLiveData = new MutableLiveData<>();
@@ -100,10 +105,14 @@ public class UserRepository {
     public FirebaseUser getCurrentUser() {
         return mAuth.getCurrentUser();
     }
+
     /**
      * تسجيل خروج المستخدم الحالي من Firebase Authentication.
      */
     public void logout() {
         mAuth.signOut();
     }
+
+
 }
+

@@ -1,6 +1,7 @@
 package rakan.kersh.finalyapplicationrakan.model.viewmodel;
 
 import android.app.Application;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
@@ -9,6 +10,7 @@ import androidx.lifecycle.LiveData;
 import com.google.firebase.auth.FirebaseUser;
 
 import rakan.kersh.finalyapplicationrakan.model.MyUserTable.MyUser;
+import rakan.kersh.finalyapplicationrakan.model.ViewPkg.activity_register;
 import rakan.kersh.finalyapplicationrakan.repositories.UserRepository;
 
 public class UserViewModel extends AndroidViewModel {
@@ -35,4 +37,5 @@ public class UserViewModel extends AndroidViewModel {
     public void logout() {
         repository.logout();
     }
+
 }
