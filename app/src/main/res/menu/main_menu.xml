@@ -9,7 +9,7 @@
         android:id="@+id/itmSignout"/>
     <item
         android:id="@+id/itmHistory"
-        android:icon="@mipmap/ocean"
+        android:icon="@mipmap/rakanlogo"
         android:title="History"
         app:showAsAction="always|withText" />
 <item android:id="@+id/nav_home"
