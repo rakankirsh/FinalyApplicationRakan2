@@ -34,25 +34,7 @@ public class MainActivity extends AppCompatActivity {
 
 
 
-      btnAddTaskScreen = findViewById(R.id.btnAddTaskScreen);
 
-        btnAddTaskScreen.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent i = new Intent(MainActivity.this, activity_register.class);
-                startActivity(i);
-            }
-
-        });
-        btnRegisterScreen = findViewById(R.id.btnRegisterScreen);
-        btnRegisterScreen.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent r = new Intent(MainActivity.this, AddTaskActivity.class);
-                startActivity(r)
-                ;
-            }
-        });
         AppDatabase db = AppDatabase.getDB(getApplicationContext());
         MySubjectQuery subjectQuery = db.getMySubjectQuery();
         MySubject s1 = new MySubject();

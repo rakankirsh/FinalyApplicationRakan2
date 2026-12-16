@@ -36,26 +36,26 @@ public class activity_main extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        btnAddTaskScreen = findViewById(R.id.btnAddTaskScreen);
+//        btnAddTaskScreen = findViewById(R.id.btnAddTaskScreen);
+//
+//        btnAddTaskScreen.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View view) {
+//                Intent i = new Intent(activity_main.this, activity_register.class);
+//                startActivity(i);
+//            }
+//
+//        });
+//        btnRegisterScreen = findViewById(R.id.btnRegisterScreen);
+//        btnRegisterScreen.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View view) {
+//                Intent r = new Intent(activity_main.this, AddTaskActivity.class);
+//                startActivity(r)
+//                ;
+//            }
 
-        btnAddTaskScreen.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent i = new Intent(activity_main.this, activity_register.class);
-                startActivity(i);
-            }
-
-        });
-        btnRegisterScreen = findViewById(R.id.btnRegisterScreen);
-        btnRegisterScreen.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent r = new Intent(activity_main.this, AddTaskActivity.class);
-                startActivity(r)
-                ;
-            }
-
-        });
+//        });
     }
 
     @Override
