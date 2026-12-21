@@ -15,6 +15,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
+
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import rakan.kersh.finalyapplicationrakan.R;
 import rakan.kersh.finalyapplicationrakan.model.AppDatabase;
@@ -22,76 +25,35 @@ import rakan.kersh.finalyapplicationrakan.model.mySubjectTable.MySubject;
 import rakan.kersh.finalyapplicationrakan.model.mySubjectTable.MySubjectQuery;
 
 public class MainActivity extends AppCompatActivity {
-    private Button btnAddTaskScreen;
-    private Button btnRegisterScreen;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-        //kopijopuiop56456456
         setContentView(R.layout.activity_main2);
-
-
-
-
-        AppDatabase db = AppDatabase.getDB(getApplicationContext());
-        MySubjectQuery subjectQuery = db.getMySubjectQuery();
-        MySubject s1 = new MySubject();
-        s1.setTitle("Math");
-        MySubject s2 = new MySubject();
-        s2.title = "computers";
-        subjectQuery.insert(s1);
-        subjectQuery.insert(s2);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-    }
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.main_menu, menu);
-        return true;
-    }
-
-
-            public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == R.id.itmSettings) {
-            Toast.makeText(this, "Settings", Toast.LENGTH_SHORT).show();
+        BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
+        // عرض الصفحة الرئيسية كصفحة افتراضية عند بدء التطبيق لأول مرة
+        if (savedInstanceState == null) {
+            replaceFragment(new HomeFragment());
         }
-        if (item.getItemId() == R.id.itmSignout) {
-            {
-                Toast.makeText(this, "Sign out", Toast.LENGTH_SHORT).show();
+        bottomNav.setOnItemSelectedListener(item -> { // معالج الحدث عند اختيار عنصر من عناصر الشريط السفلي
+            int itemId = item.getItemId();
+            if (itemId == R.id.nav_home) {
+                replaceFragment(new HomeFragment());
+                return true;
+            } else if (itemId == R.id.nav_dashboard) {
+                replaceFragment(new DashboardFragment());
+                return true;
+            } else if (itemId == R.id.nav_settings) {
+                replaceFragment(new SettingsFragment());
+                return true;
             }
-            if (item.getItemId() == R.id.itmHistory) {
-                Toast.makeText(this, "History", Toast.LENGTH_SHORT).show();
-            }
-            return true;
-        }
-        return true;
+            return false;
+        });
     }
 
-    public void showYesNoDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("Log Out");
-        builder.setMessage("Are you sure?");
-        builder.setPositiveButton("Yes", new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
-                Toast.makeText(MainActivity.this, "Signing out", Toast.LENGTH_SHORT).show();
-                finish();
-            }
-        });
-        builder.setNegativeButton("No", new DialogInterface.OnClickListener() {
-            @Override
-            public void onClick(DialogInterface dialogInterface, int i) {
-                Toast.makeText(MainActivity.this,"Signing out",Toast.LENGTH_SHORT).show();
-
-            }
-        });
-        AlertDialog dialog = builder.create();
-        dialog.show();
+    // دالة مساعدة لتبديل محتوى الـ FrameLayout
+    private void replaceFragment(Fragment fragment) {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.fragment_container, fragment)
+                .commit();
     }
 }
